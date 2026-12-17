@@ -13,6 +13,11 @@ main{max-width:1180px;margin:0 auto;padding:10px 24px 40px}.screen{display:none}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.panel{background:linear-gradient(145deg,#1b2542ee,#11182dee);border:1px solid #39486e;border-radius:22px;padding:22px;box-shadow:0 18px 45px #0005}.panel h2{margin:0 0 8px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.character{background:#202b4a;border:2px solid transparent;border-radius:18px;padding:12px;cursor:pointer;text-align:left;color:white}.character.selected{border-color:var(--cyan);box-shadow:0 0 0 3px #61e5ff22}.character img{width:100%;height:190px;object-fit:cover;object-position:center 25%;border-radius:12px}.character strong{display:block;margin:10px 0 3px}.character small{color:var(--muted)}input[type=text]{background:#0d1428;color:white;border:1px solid #46577f;border-radius:12px;padding:12px;width:100%;outline:none}input:focus{border-color:var(--cyan)}.row{display:flex;gap:12px;align-items:center}.row>*{flex:1}.status{font-size:13px;color:var(--gold);min-height:22px;margin-top:12px}
 #gameWrap{position:relative;background:#0b1225;border:1px solid #53638d;border-radius:20px;overflow:hidden;box-shadow:0 25px 70px #0008}canvas{display:block;width:100%;height:auto;touch-action:none}.hud{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 15px;background:#131d37}.meter{height:10px;background:#303c5e;border-radius:99px;overflow:hidden;width:180px}.meter>i{display:block;height:100%;background:linear-gradient(90deg,#ff6aa7,#ffd166);width:100%;transition:width .2s}.hud small{color:var(--muted)}.gameControls{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.notice{background:#26365a;border:1px solid #4d6598;border-radius:14px;padding:12px;color:#dce7ff;margin:12px 0}.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{background:#202b4a;padding:10px 14px;border-radius:12px;min-width:110px}.stat b{display:block;font-size:20px;color:var(--gold)}.hidden{display:none!important}
 footer{color:#7180a5;text-align:center;padding:22px;font-size:12px}
+#touchPad{display:flex;flex-direction:column;align-items:center;gap:6px;margin:12px auto;max-width:210px}
+#touchPad>div{display:flex;gap:6px}
+#touchPad button{min-width:54px;min-height:48px;padding:8px 14px;touch-action:none;user-select:none}
+#world:focus{outline:3px solid var(--cyan);outline-offset:3px}
+@media(min-width:761px){#touchPad{max-width:190px}#touchPad button{min-width:48px;min-height:42px}}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.heroArt{max-width:480px}.grid{grid-template-columns:1fr}.character{display:grid;grid-template-columns:90px 1fr;gap:12px;align-items:center}.character img{height:90px}.hud{flex-wrap:wrap}.meter{width:120px}main{padding:8px 14px 28px}header{padding:16px}}
 </style>
 </head>
@@ -36,8 +41,12 @@ footer{color:#7180a5;text-align:center;padding:22px;font-size:12px}
 <section id="online" class="screen"><div class="panel"><div class="eyebrow">02 / POŁĄCZENIE</div><h2>Wspólny pokój</h2><p class="muted">Host tworzy pokój i udostępnia kod. Drugi gracz wpisuje go poniżej.</p><div class="row"><button id="createRoom">UTWÓRZ POKÓJ</button><button class="secondary" id="copyCode" disabled>KOPIUJ KOD</button></div><div id="roomCode" style="font-size:24px;font-weight:900;letter-spacing:3px;margin:14px 0;color:var(--cyan)">—</div><div class="row"><input id="joinCode" type="text" placeholder="Wpisz kod pokoju"><button id="joinRoom">DOŁĄCZ</button></div><div class="status" id="connectionStatus">Nie połączono.</div><div class="actions"><button id="launchOnline" disabled>START GRY</button><button class="secondary" id="onlineBack">WRÓĆ</button></div></div></section>
 <section id="game" class="screen">
  <div class="hud"><div><b id="levelName">DREAM CITY</b><br><small id="objective">Zbierz 8 iskier karmy: 0/8</small></div><div><small>DRAMA BOSS</small><div class="meter"><i id="bossMeter"></i></div></div><div class="stats"><div class="stat"><small>WYNIK</small><b id="score">0</b></div><div class="stat"><small>ISKRY</small><b id="sparkCount">0/8</b></div></div></div>
- <div id="gameWrap"><canvas id="world" width="960" height="560"></canvas></div>
- <div class="gameControls"><button id="specialBtn" class="pink">✦ KARTA PRAWDY [SPACJA]</button><button class="secondary" id="pauseBtn">PAUZA</button><button class="secondary" id="exitBtn">MENU</button></div>
+ <div id="gameWrap"><canvas id="world" width="960" height="560" tabindex="0" aria-label="Mapa gry — użyj WASD lub strzałek"></canvas></div>
+ <div id="touchPad" aria-label="Sterowanie kierunkowe">
+    <button type="button" data-dir="up" aria-label="Góra">▲</button>
+    <div><button type="button" data-dir="left" aria-label="Lewo">◀</button><button type="button" data-dir="down" aria-label="Dół">▼</button><button type="button" data-dir="right" aria-label="Prawo">▶</button></div>
+  </div>
+  <div class="gameControls"><button id="specialBtn" class="pink">✦ KARTA PRAWDY [SPACJA]</button><button class="secondary" id="pauseBtn">PAUZA</button><button class="secondary" id="exitBtn">MENU</button></div>
  <div class="notice" id="gameMessage">Zbierajcie iskry i szukajcie portalu. Razem raźniej!</div>
 </section>
 <section id="results" class="screen"><div class="panel" style="text-align:center"><div class="eyebrow">MISSION COMPLETE</div><h1 style="font-size:clamp(38px,6vw,64px);margin:12px">KARMA RESTORED ✨</h1><p class="muted">Boss został pokonany w wielkim pojedynku na spryt. Arena zamieniła się w konfetti!</p><div class="stats" style="justify-content:center;margin:24px"><div class="stat"><small>WYNIK</small><b id="finalScore">0</b></div><div class="stat"><small>ISKRY</small><b id="finalSparks">0</b></div><div class="stat"><small>RANGA</small><b id="finalRank">S</b></div></div><button id="againBtn">ZAGRAJ PONOWNIE</button><button class="secondary" id="resultMenu">MENU</button></div></section>
@@ -139,13 +148,58 @@ $('launchOnline').onclick=()=>{
 };
 function initialState(){return {players:[{x:160,y:270,char:selected,name:nickname,score:0},{x:220,y:330,char:'ola',name:'Gracz 2',score:0}],inputs:[{},{}],sparks:[],collected:0,bossDrama:100,bossX:760,bossY:270,bossOn:false,bossDone:false,shots:[],hazards:[],tick:0,paused:false};}
 function startGame(){state=initialState();for(let i=0;i<8;i++)state.sparks.push({x:280+(i%4)*145,y:130+Math.floor(i/4)*270,taken:false,phase:i});running=true;paused=false;last=performance.now();show('game');$('netBadge').textContent=role==='online'?'● ONLINE':'● LOKALNIE';requestAnimationFrame(loop);render()}
-$('exitBtn').onclick=()=>{running=false;show('home')};$('pauseBtn').onclick=()=>{paused=!paused;$('pauseBtn').textContent=paused?'WZNÓW':'PAUZA';state.paused=paused};$('againBtn').onclick=()=>startGame();$('resultMenu').onclick=()=>{running=false;show('home')};
-window.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault();if(e.code==='Space')special()});
-window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+$('exitBtn').onclick=()=>{running=false;keys={};show('home')};$('pauseBtn').onclick=()=>{paused=!paused;$('pauseBtn').textContent=paused?'WZNÓW':'PAUZA';state.paused=paused};$('againBtn').onclick=()=>startGame();$('resultMenu').onclick=()=>{running=false;show('home')};
+function normalizeKey(e){
+  if(e.code==='KeyW') return 'w';
+  if(e.code==='KeyA') return 'a';
+  if(e.code==='KeyS') return 's';
+  if(e.code==='KeyD') return 'd';
+  if(e.code==='ArrowUp') return 'arrowup';
+  if(e.code==='ArrowDown') return 'arrowdown';
+  if(e.code==='ArrowLeft') return 'arrowleft';
+  if(e.code==='ArrowRight') return 'arrowright';
+  return (e.key||'').toLowerCase();
+}
+window.addEventListener('keydown',e=>{
+  const k=normalizeKey(e);
+  if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright',' '].includes(k)) e.preventDefault();
+  keys[k]=true;
+  if(e.code==='Space' && !e.repeat) special();
+});
+window.addEventListener('keyup',e=>{keys[normalizeKey(e)]=false;});
+window.addEventListener('blur',()=>{keys={};});
+document.addEventListener('visibilitychange',()=>{if(document.hidden) keys={};});
+$('world').addEventListener('pointerdown',()=> $('world').focus());
+document.querySelectorAll('#touchPad [data-dir]').forEach(btn=>{
+  const dir=btn.dataset.dir;
+  const mapping={up:'arrowup',down:'arrowdown',left:'arrowleft',right:'arrowright'};
+  const key=mapping[dir];
+  const down=e=>{e.preventDefault();keys[key]=true;};
+  const up=e=>{e.preventDefault();keys[key]=false;};
+  btn.addEventListener('pointerdown',down);
+  btn.addEventListener('pointerup',up);
+  btn.addEventListener('pointercancel',up);
+  btn.addEventListener('pointerleave',up);
+});
 $('specialBtn').onclick=special;
 function special(){if(!running||paused||!state)return;const p=state.players[localPlayer];if(role==='online'&&localPlayer===1){send({type:'input',keys,action:true});return}if(!state.bossOn){$('gameMessage').textContent='Karta prawdy naładowana! Najpierw zbierzcie 8 iskier.';return}state.bossDrama=Math.max(0,state.bossDrama-12);p.score+=80;state.shots.push({x:p.x,y:p.y,life:28});$('gameMessage').textContent='✨ KARTA PRAWDY! Drama bossa maleje.';if(state.bossDrama===0)win()}
 function loop(now){if(!running)return;const dt=Math.min(32,now-last);last=now;if(!paused){if(role==='local'||localPlayer===0)update(dt);else send({type:'input',keys,action:false});if(role==='online'&&localPlayer===0&&conn&&conn.open&&frame%2===0)send({type:'snapshot',state});}render();frame++;requestAnimationFrame(loop)}
-function update(dt){const s=state;const speed=.22*dt;const maps=[{up:'w',down:'s',left:'a',right:'d'},{up:'arrowup',down:'arrowdown',left:'arrowleft',right:'arrowright'}];s.players.forEach((p,i)=>{const k=role==='local'?(i===0?keys:keys):s.inputs?.[i]||{};if(k[maps[i].up])p.y-=speed;if(k[maps[i].down])p.y+=speed;if(k[maps[i].left])p.x-=speed;if(k[maps[i].right])p.x+=speed;p.x=Math.max(30,Math.min(930,p.x));p.y=Math.max(55,Math.min(525,p.y));s.sparks.forEach(sp=>{if(!sp.taken&&Math.hypot(p.x-sp.x,p.y-sp.y)<34){sp.taken=true;s.collected++;p.score+=100;$('gameMessage').textContent='Znaleziono iskrę karmy! +100 punktów';}})});s.tick++;if(s.collected>=8&&!s.bossOn&&!s.bossDone){s.bossOn=true;$('levelName').textContent='FINAL ARENA';$('gameMessage').textContent='Portal otwarty! Używajcie kart prawdy, aby obniżyć DRAMĘ bossa.'}if(s.bossOn){s.bossY=270+Math.sin(s.tick*.045)*115;s.bossX=760+Math.sin(s.tick*.018)*65;if(s.tick%100===0){s.hazards.push({x:s.bossX,y:s.bossY,vx:-2.2,vy:Math.sin(s.tick)*1.5,life:200})}}s.hazards.forEach(h=>{h.x+=h.vx;h.y+=h.vy;h.life--});s.hazards=s.hazards.filter(h=>h.life>0&&h.x>0);if(role==='local'){s.players.forEach(p=>{s.hazards.forEach(h=>{if(Math.hypot(p.x-h.x,p.y-h.y)<22){p.score=Math.max(0,p.score-10);h.life=0}})})}}
+function update(dt){
+ const s=state, speed=.22*dt;
+ const move=(p,k)=>{
+   const up=!!(k.w||k.arrowup), down=!!(k.s||k.arrowdown);
+   const left=!!(k.a||k.arrowleft), right=!!(k.d||k.arrowright);
+   if(up)p.y-=speed;if(down)p.y+=speed;if(left)p.x-=speed;if(right)p.x+=speed;
+   p.x=Math.max(30,Math.min(930,p.x));p.y=Math.max(55,Math.min(525,p.y));
+   s.sparks.forEach(sp=>{if(!sp.taken&&Math.hypot(p.x-sp.x,p.y-sp.y)<34){sp.taken=true;s.collected++;p.score+=100;$('gameMessage').textContent='Znaleziono iskrę karmy! +100 punktów';}});
+ };
+ if(role==='local'){
+   move(s.players[0],keys);
+   move(s.players[1],{});
+ } else {
+   move(s.players[0],keys);
+   move(s.players[1],s.inputs?.[1]||{});
+ }s.tick++;if(s.collected>=8&&!s.bossOn&&!s.bossDone){s.bossOn=true;$('levelName').textContent='FINAL ARENA';$('gameMessage').textContent='Portal otwarty! Używajcie kart prawdy, aby obniżyć DRAMĘ bossa.'}if(s.bossOn){s.bossY=270+Math.sin(s.tick*.045)*115;s.bossX=760+Math.sin(s.tick*.018)*65;if(s.tick%100===0){s.hazards.push({x:s.bossX,y:s.bossY,vx:-2.2,vy:Math.sin(s.tick)*1.5,life:200})}}s.hazards.forEach(h=>{h.x+=h.vx;h.y+=h.vy;h.life--});s.hazards=s.hazards.filter(h=>h.life>0&&h.x>0);if(role==='local'){s.players.forEach(p=>{s.hazards.forEach(h=>{if(Math.hypot(p.x-h.x,p.y-h.y)<22){p.score=Math.max(0,p.score-10);h.life=0}})})}}
 function render(){if(!state)return;const c=$('world'),ctx=c.getContext('2d'),s=state;ctx.clearRect(0,0,c.width,c.height);let g=ctx.createLinearGradient(0,0,960,560);g.addColorStop(0,'#1d3151');g.addColorStop(1,'#17213b');ctx.fillStyle=g;ctx.fillRect(0,0,960,560);ctx.strokeStyle='#ffffff12';ctx.lineWidth=1;for(let x=0;x<960;x+=48){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,560);ctx.stroke()}for(let y=0;y<560;y+=48){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(960,y);ctx.stroke()}
 ctx.fillStyle='#324a67';ctx.beginPath();ctx.roundRect(35,55,890,450,28);ctx.fill();ctx.strokeStyle='#6f94b5';ctx.lineWidth=3;ctx.stroke();
 s.sparks.forEach(sp=>{if(sp.taken)return;ctx.save();ctx.translate(sp.x,sp.y);ctx.rotate(s.tick*.025);ctx.fillStyle='#ffd166';ctx.shadowColor='#ffd166';ctx.shadowBlur=18;ctx.beginPath();ctx.moveTo(0,-13);ctx.lineTo(5,-4);ctx.lineTo(14,0);ctx.lineTo(5,5);ctx.lineTo(0,14);ctx.lineTo(-5,5);ctx.lineTo(-14,0);ctx.lineTo(-5,-4);ctx.closePath();ctx.fill();ctx.restore()});
