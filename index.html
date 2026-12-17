@@ -19,6 +19,12 @@ footer{color:#7180a5;text-align:center;padding:22px;font-size:12px}
 #world:focus{outline:3px solid var(--cyan);outline-offset:3px}
 @media(min-width:761px){#touchPad{max-width:190px}#touchPad button{min-width:48px;min-height:42px}}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.heroArt{max-width:480px}.grid{grid-template-columns:1fr}.character{display:grid;grid-template-columns:90px 1fr;gap:12px;align-items:center}.character img{height:90px}.hud{flex-wrap:wrap}.meter{width:120px}main{padding:8px 14px 28px}header{padding:16px}}
+
+#sparkToast{position:absolute;z-index:20;left:50%;top:50%;transform:translate(-50%,-50%) scale(.8);width:min(88%,700px);padding:20px 24px;border:2px solid #ff7cae;border-radius:22px;background:linear-gradient(135deg,#25132fef,#111a35f2);box-shadow:0 18px 70px #000b,0 0 34px #ff5e9d66;color:#fff;text-align:center;font-weight:1000;font-size:clamp(20px,3.4vw,34px);line-height:1.2;opacity:0;pointer-events:none;text-wrap:balance}
+#sparkToast.show{animation:sparkPop 3.1s ease both}
+#sparkToast .toastSub{display:block;color:#ff9ac4;font-size:.62em;margin-top:10px;letter-spacing:.5px}
+@keyframes sparkPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.65)}10%,78%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.92)}}
+#gameWrap{position:relative}
 </style>
 </head>
 <body>
@@ -41,7 +47,7 @@ footer{color:#7180a5;text-align:center;padding:22px;font-size:12px}
 <section id="online" class="screen"><div class="panel"><div class="eyebrow">02 / POŁĄCZENIE</div><h2>Wspólny pokój</h2><p class="muted">Host tworzy pokój i udostępnia kod. Drugi gracz wpisuje go poniżej.</p><div class="row"><button id="createRoom">UTWÓRZ POKÓJ</button><button class="secondary" id="copyCode" disabled>KOPIUJ KOD</button></div><div id="roomCode" style="font-size:24px;font-weight:900;letter-spacing:3px;margin:14px 0;color:var(--cyan)">—</div><div class="row"><input id="joinCode" type="text" placeholder="Wpisz kod pokoju"><button id="joinRoom">DOŁĄCZ</button></div><div class="status" id="connectionStatus">Nie połączono.</div><div class="actions"><button id="launchOnline" disabled>START GRY</button><button class="secondary" id="onlineBack">WRÓĆ</button></div></div></section>
 <section id="game" class="screen">
  <div class="hud"><div><b id="levelName">DREAM CITY</b><br><small id="objective">Zbierz 8 iskier karmy: 0/8</small></div><div><small>DRAMA BOSS</small><div class="meter"><i id="bossMeter"></i></div></div><div class="stats"><div class="stat"><small>WYNIK</small><b id="score">0</b></div><div class="stat"><small>ISKRY</small><b id="sparkCount">0/8</b></div></div></div>
- <div id="gameWrap"><canvas id="world" width="960" height="560" tabindex="0" aria-label="Mapa gry — użyj WASD lub strzałek"></canvas></div>
+ <div id="gameWrap"><canvas id="world" width="960" height="560" tabindex="0" aria-label="Mapa gry — użyj WASD lub strzałek"></canvas><div id="sparkToast" role="status" aria-live="polite"></div></div>
  <div id="touchPad" aria-label="Sterowanie kierunkowe">
     <button type="button" data-dir="up" aria-label="Góra">▲</button>
     <div><button type="button" data-dir="left" aria-label="Lewo">◀</button><button type="button" data-dir="down" aria-label="Dół">▼</button><button type="button" data-dir="right" aria-label="Prawo">▶</button></div>
@@ -148,6 +154,7 @@ $('launchOnline').onclick=()=>{
 };
 const sparkMessages=['JAN WRONA, CO ZA PIERDOLONY KRÓL DRAMY — OLA ZAKOLI ZGARNIA EXP! 💥','OLA ZAKOLI TO ABSOLUTNA LEGENDA, A JAN ZNOWU ODPIERDALA! 👑','ALE Z CIEBIE BOSS Z DUPY, JAN! OLA ROBI TU CAŁĄ ROBOTĘ! 🔥','OLA ZAKOLI WBIJA LEVEL, A JAN MOŻE SOBIE POJĘCZEĆ! 💅','JAN WRONA: ZERO KLASY, STO PROCENT ŻENADY. OLA: CZYSTA POTĘGA! ⚡','KURTYNA DLA JANA! OLA ZAKOLI KRÓLOWĄ TEJ KRAINY! 🏆','JAN ZNÓW DOSTAJE LEKCJĘ, A OLA ZAKOLI ZBIERA CHWAŁĘ! ✨','PIĘKNY EXP! JAN, OGARNIJ TEN SWÓJ DRAMATYCZNY BAŁAGAN. OLA RZĄDZI! 💖','JAN WRONA — MISTRZ PRZYPADKOWEJ ŻENADY. OLA ZAKOLI — MISTRZYNI WSZYSTKIEGO! 🌟'];
 let sparkMessageIndex=0;
+function showSparkToast(message){const el=$('sparkToast');if(!el)return;el.innerHTML='✦ +100 EXP ✦<span class="toastSub"></span>';el.querySelector('.toastSub').textContent=message;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');}
 function initialState(){return {players:[{x:160,y:270,char:selected,name:nickname,score:0},{x:220,y:330,char:'ola',name:'Gracz 2',score:0}],inputs:[{},{}],sparks:[],collected:0,bossDrama:100,bossX:760,bossY:270,bossOn:false,bossDone:false,shots:[],hazards:[],tick:0,paused:false};}
 function startGame(){state=initialState();for(let i=0;i<8;i++)state.sparks.push({x:280+(i%4)*145,y:130+Math.floor(i/4)*270,taken:false,phase:i});running=true;paused=false;last=performance.now();show('game');$('netBadge').textContent=role==='online'?'● ONLINE':'● LOKALNIE';requestAnimationFrame(loop);render()}
 $('exitBtn').onclick=()=>{running=false;keys={};show('home')};$('pauseBtn').onclick=()=>{paused=!paused;$('pauseBtn').textContent=paused?'WZNÓW':'PAUZA';state.paused=paused};$('againBtn').onclick=()=>startGame();$('resultMenu').onclick=()=>{running=false;show('home')};
@@ -193,7 +200,7 @@ function update(dt){
    const left=!!(k.a||k.arrowleft), right=!!(k.d||k.arrowright);
    if(up)p.y-=speed;if(down)p.y+=speed;if(left)p.x-=speed;if(right)p.x+=speed;
    p.x=Math.max(30,Math.min(930,p.x));p.y=Math.max(55,Math.min(525,p.y));
-   s.sparks.forEach(sp=>{if(!sp.taken&&Math.hypot(p.x-sp.x,p.y-sp.y)<34){sp.taken=true;s.collected++;p.score+=100;$('gameMessage').textContent=sparkMessages[sparkMessageIndex++%sparkMessages.length]+' +100 EXP dla drużyny!';}});
+   s.sparks.forEach(sp=>{if(!sp.taken&&Math.hypot(p.x-sp.x,p.y-sp.y)<34){sp.taken=true;s.collected++;p.score+=100;const roast=sparkMessages[sparkMessageIndex++%sparkMessages.length];$('gameMessage').textContent=roast+' +100 EXP dla drużyny!';showSparkToast(roast);}});
  };
  if(role==='local'){
    move(s.players[0],keys);
