@@ -87,7 +87,7 @@ function watchConnection(c){
  if(c.open){opened=true;clearTimeout(openTimer);connectionReady()}
 }
 async function getIceServers(){
- const r=await fetch('/.netlify/functions/turn-credentials',{cache:'no-store'});
+ const r=await fetch('/api/turn-credentials',{cache:'no-store'});
  if(!r.ok) throw new Error('Nie udało się pobrać konfiguracji TURN (HTTP '+r.status+'). Sprawdź zmienną METERED_CREDENTIAL_API_KEY w Netlify.');
  const servers=await r.json();
  if(!Array.isArray(servers)||!servers.some(x=>String(x.urls||'').startsWith('turn:'))) throw new Error('Metered nie zwrócił serwera TURN. Sprawdź Credential API Key.');
