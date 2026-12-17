@@ -1,0 +1,17 @@
+OPERATION KARMA — Netlify + Metered TURN
+
+1. W Netlify otwórz: Site configuration → Environment variables.
+2. Dodaj zmienną:
+   Key: METERED_CREDENTIAL_API_KEY
+   Value: [wklej tutaj Credential API Key z Metered — nie Secret Key konta]
+3. Zapisz i wykonaj redeploy strony.
+4. Wgraj cały folder z tego archiwum jako projekt Netlify (albo wypakuj go i połącz repozytorium).
+5. Sprawdź funkcję pod adresem:
+   https://TWOJA-STRONA.netlify.app/.netlify/functions/turn-credentials
+   Powinna zwrócić tablicę JSON z serwerami STUN/TURN. Nie publikuj tej odpowiedzi, bo zawiera tymczasowe dane dostępowe TURN.
+
+WAŻNE:
+- Nie umieszczaj API Key ani Secret Key w index.html.
+- Jeśli wcześniej ujawniłeś hasła/klucze, unieważnij je w Metered i wygeneruj nowe.
+- Credential API Key jest przechowywany jako zmienna środowiskowa Netlify.
+- Obie osoby muszą wejść na nowo opublikowaną wersję strony.
