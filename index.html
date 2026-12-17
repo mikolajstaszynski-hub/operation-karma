@@ -34,7 +34,7 @@ footer{color:#7180a5;text-align:center;padding:22px;font-size:12px}
  <div class="hero"><div><div class="eyebrow">CO-OP ADVENTURE • TWO PLAYER ONLINE</div><h1>THE ULTIMATE<br><em>DUO.</em></h1><p>Trzy postacie, tajemniczy świat i wielki finałowy pojedynek. Zbierajcie iskry karmy, odblokowujcie portale i wspólnie rozwiążcie sprawę Janka — w absurdalnej, kreskówkowej przygodzie.</p><div class="actions"><button id="startBtn">ROZPOCZNIJ PRZYGODĘ ↗</button><button class="secondary" id="howBtn">JAK GRAĆ?</button></div><div class="notice">✦ To komediowa gra fantasy. Boss ma pasek DRAMY — obniżacie go zagadkami i magicznymi kartami, a finałem jest wielkie konfetti.</div></div>
  <div class="heroArt"><img class="bossPic" id="coverBoss" alt="Portret bossa"><div class="bossTag">FINAL BOSS • JAN WRONA — PIERDOLONY KRÓL DRAMY</div><p class="muted">„Mam plan. Chyba. Zaraz, gdzie jest instrukcja?”</p></div></div>
 </section>
-<section id="how" class="screen"><div class="panel"><h2>Jak grać?</h2><p class="muted">Poruszaj się WASD lub strzałkami. Zbieraj świecące iskry karmy, unikaj papierowych burz i używaj spacji, aby wysyłać magiczne karty prawdy. Gdy zbierzecie 8 iskier, otworzy się portal do finałowej areny.</p><p class="muted">W trybie online host tworzy pokój i wysyła kod drugiej osobie. Gość wpisuje kod i dołącza. Obie osoby muszą mieć otwartą grę.</p><button id="backHome" class="secondary">WRÓĆ</button></div></section>
+<section id="how" class="screen"><div class="panel"><h2>Jak grać?</h2><p class="muted">Poruszaj się WASD lub strzałkami. Przejdźcie 4 levele: zbierajcie iskry, pokonujcie bossa każdego etapu, a w finałowej arenie naciskajcie 0 (lub spację), żeby strzelać magicznymi pociskami.</p><p class="muted">W trybie online host tworzy pokój i wysyła kod drugiej osobie. Gość wpisuje kod i dołącza. Obie osoby muszą mieć otwartą grę.</p><button id="backHome" class="secondary">WRÓĆ</button></div></section>
 <section id="setup" class="screen">
  <div class="panel"><div class="eyebrow">01 / WYBIERZ BOHATERA</div><h2>Wybierz swoją postać</h2><p class="muted">Możecie wybrać różne postacie. Zdjęcia są używane jako komiksowe portrety.</p>
  <div class="grid" id="characterGrid">
@@ -46,13 +46,13 @@ footer{color:#7180a5;text-align:center;padding:22px;font-size:12px}
 </section>
 <section id="online" class="screen"><div class="panel"><div class="eyebrow">02 / POŁĄCZENIE</div><h2>Wspólny pokój</h2><p class="muted">Host tworzy pokój i udostępnia kod. Drugi gracz wpisuje go poniżej.</p><div class="row"><button id="createRoom">UTWÓRZ POKÓJ</button><button class="secondary" id="copyCode" disabled>KOPIUJ KOD</button></div><div id="roomCode" style="font-size:24px;font-weight:900;letter-spacing:3px;margin:14px 0;color:var(--cyan)">—</div><div class="row"><input id="joinCode" type="text" placeholder="Wpisz kod pokoju"><button id="joinRoom">DOŁĄCZ</button></div><div class="status" id="connectionStatus">Nie połączono.</div><div class="actions"><button id="launchOnline" disabled>START GRY</button><button class="secondary" id="onlineBack">WRÓĆ</button></div></div></section>
 <section id="game" class="screen">
- <div class="hud"><div><b id="levelName">DREAM CITY</b><br><small id="objective">Zbierz 8 iskier karmy: 0/8</small></div><div><small>DRAMA BOSS</small><div class="meter"><i id="bossMeter"></i></div></div><div class="stats"><div class="stat"><small>WYNIK</small><b id="score">0</b></div><div class="stat"><small>ISKRY</small><b id="sparkCount">0/8</b></div></div></div>
+ <div class="hud"><div><b id="levelName">DREAM CITY</b><br><small id="objective">Zbierz 16 iskier karmy: 0/16</small></div><div><small>DRAMA BOSS</small><div class="meter"><i id="bossMeter"></i></div></div><div class="stats"><div class="stat"><small>WYNIK</small><b id="score">0</b></div><div class="stat"><small>ISKRY</small><b id="sparkCount">0/8</b></div></div></div>
  <div id="gameWrap"><canvas id="world" width="960" height="560" tabindex="0" aria-label="Mapa gry — użyj WASD lub strzałek"></canvas><div id="sparkToast" role="status" aria-live="polite"></div></div>
  <div id="touchPad" aria-label="Sterowanie kierunkowe">
     <button type="button" data-dir="up" aria-label="Góra">▲</button>
     <div><button type="button" data-dir="left" aria-label="Lewo">◀</button><button type="button" data-dir="down" aria-label="Dół">▼</button><button type="button" data-dir="right" aria-label="Prawo">▶</button></div>
   </div>
-  <div class="gameControls"><button id="specialBtn" class="pink">✦ KARTA PRAWDY [SPACJA]</button><button class="secondary" id="pauseBtn">PAUZA</button><button class="secondary" id="exitBtn">MENU</button></div>
+  <div class="gameControls"><button id="specialBtn" class="pink" title="W FINAL ARENA naciśnij 0 lub spację, aby oddać magiczny strzał">✦ MAGICZNY STRZAŁ [0 / SPACJA]</button><button class="secondary" id="pauseBtn">PAUZA</button><button class="secondary" id="exitBtn">MENU</button></div>
  <div class="notice" id="gameMessage">Zbierajcie iskry i szukajcie portalu. Razem raźniej!</div>
 </section>
 <section id="results" class="screen"><div class="panel" style="text-align:center"><div class="eyebrow">MISSION COMPLETE</div><h1 style="font-size:clamp(38px,6vw,64px);margin:12px">KARMA RESTORED ✨</h1><p class="muted">Boss został pokonany w wielkim pojedynku na spryt. Arena zamieniła się w konfetti!</p><div class="stats" style="justify-content:center;margin:24px"><div class="stat"><small>WYNIK</small><b id="finalScore">0</b></div><div class="stat"><small>ISKRY</small><b id="finalSparks">0</b></div><div class="stat"><small>RANGA</small><b id="finalRank">S</b></div></div><button id="againBtn">ZAGRAJ PONOWNIE</button><button class="secondary" id="resultMenu">MENU</button></div></section>
@@ -93,7 +93,7 @@ function watchConnection(c){
    if(data.type==='hello'){setStatus('Gracz dołączył: '+(data.name||'Gość')+'. Połączenie aktywne.');return}
    if(data.type==='start'&&localPlayer===1){state=data.state;running=true;paused=false;last=performance.now();show('game');requestAnimationFrame(loop);render();return}
    if(localPlayer===0){
-     if(data.type==='input'&&state){state.inputs[1]=data.keys||{};if(data.action&&state.bossOn){state.bossDrama=Math.max(0,state.bossDrama-12);state.players[1].score+=80;if(state.bossDrama===0)win()}}
+     if(data.type==='input'&&state){state.inputs[1]=data.keys||{};if(data.action&&state.bossOn){state.bossDrama=Math.max(0,state.bossDrama-12);state.players[1].score+=80;showArenaToast('BOSS DRAMY ZNÓW TRACI PUNKTY! OLA ZAKOLI — LEGENDARNY VIBE! 👑');if(state.bossDrama===0)advanceLevel()}}
    }else if(data.type==='snapshot'){state=data.state;render()}
  });
  c.on('close',()=>{clearTimeout(openTimer);connected=false;setNet(false);$('launchOnline').disabled=true;setStatus('Kanał danych został zamknięty. Utwórz nowy pokój i spróbuj ponownie.')});
@@ -155,8 +155,25 @@ $('launchOnline').onclick=()=>{
 const sparkMessages=['JAN WRONA, CO ZA PIERDOLONY KRÓL DRAMY — OLA ZAKOLI ZGARNIA EXP! 💥','OLA ZAKOLI TO ABSOLUTNA LEGENDA, A JAN ZNOWU ODPIERDALA! 👑','ALE Z CIEBIE BOSS Z DUPY, JAN! OLA ROBI TU CAŁĄ ROBOTĘ! 🔥','OLA ZAKOLI WBIJA LEVEL, A JAN MOŻE SOBIE POJĘCZEĆ! 💅','JAN WRONA: ZERO KLASY, STO PROCENT ŻENADY. OLA: CZYSTA POTĘGA! ⚡','KURTYNA DLA JANA! OLA ZAKOLI KRÓLOWĄ TEJ KRAINY! 🏆','JAN ZNÓW DOSTAJE LEKCJĘ, A OLA ZAKOLI ZBIERA CHWAŁĘ! ✨','PIĘKNY EXP! JAN, OGARNIJ TEN SWÓJ DRAMATYCZNY BAŁAGAN. OLA RZĄDZI! 💖','JAN WRONA — MISTRZ PRZYPADKOWEJ ŻENADY. OLA ZAKOLI — MISTRZYNI WSZYSTKIEGO! 🌟'];
 let sparkMessageIndex=0;
 function showSparkToast(message){const el=$('sparkToast');if(!el)return;el.innerHTML='✦ +100 EXP ✦<span class="toastSub"></span>';el.querySelector('.toastSub').textContent=message;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');}
-function initialState(){return {players:[{x:160,y:270,char:selected,name:nickname,score:0},{x:220,y:330,char:'ola',name:'Gracz 2',score:0}],inputs:[{},{}],sparks:[],collected:0,bossDrama:100,bossX:760,bossY:270,bossOn:false,bossDone:false,shots:[],hazards:[],tick:0,paused:false};}
-function startGame(){state=initialState();for(let i=0;i<8;i++)state.sparks.push({x:280+(i%4)*145,y:130+Math.floor(i/4)*270,taken:false,phase:i});running=true;paused=false;last=performance.now();show('game');$('netBadge').textContent=role==='online'?'● ONLINE':'● LOKALNIE';requestAnimationFrame(loop);render()}
+function showArenaToast(message){const el=$('sparkToast');if(!el)return;el.innerHTML='✦ MAGICZNY STRZAŁ! ✦<span class="toastSub"></span>';el.querySelector('.toastSub').textContent=message;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');}
+const campaignLevels=[
+ {name:'LEVEL 1 • DREAM CITY',subtitle:'Rozgrzewka karmy',sparks:8,hp:120},
+ {name:'LEVEL 2 • CHAOS PARK',subtitle:'Park totalnego chaosu',sparks:10,hp:168},
+ {name:'LEVEL 3 • DRAMA CASTLE',subtitle:'Zamek wielkiej dramy',sparks:12,hp:216},
+ {name:'LEVEL 4 • FINAL ARENA',subtitle:'Ostateczna arena karmy',sparks:14,hp:288}
+];
+function seedSparks(count){state.sparks=[];for(let i=0;i<count;i++)state.sparks.push({x:110+(i%5)*185,y:105+Math.floor(i/5)*150,taken:false,phase:i});}
+function initialState(){return {players:[{x:160,y:270,char:selected,name:nickname,score:0},{x:220,y:330,char:'ola',name:'Gracz 2',score:0}],inputs:[{},{}],sparks:[],collected:0,totalCollected:0,levelIndex:0,bossDrama:120,bossX:760,bossY:270,bossOn:false,bossDone:false,shots:[],hazards:[],tick:0,paused:false};}
+function startGame(){state=initialState();seedSparks(campaignLevels[0].sparks);running=true;paused=false;last=performance.now();$('levelName').textContent=campaignLevels[0].name;$('gameMessage').textContent='LEVEL 1: '+campaignLevels[0].subtitle;show('game');$('netBadge').textContent=role==='online'?'● ONLINE':'● LOKALNIE';requestAnimationFrame(loop);render()}
+function advanceLevel(){
+ if(!state)return;
+ state.bossDone=true;
+ if(state.levelIndex>=campaignLevels.length-1){win();return;}
+ state.levelIndex++;state.collected=0;state.bossOn=false;state.bossDone=false;state.bossDrama=campaignLevels[state.levelIndex].hp;state.hazards=[];state.shots=[];state.players.forEach((p,i)=>{p.x=150+i*70;p.y=280+i*55});
+ seedSparks(campaignLevels[state.levelIndex].sparks);
+ const lv=campaignLevels[state.levelIndex];$('levelName').textContent=lv.name;$('gameMessage').textContent='LEVEL '+(state.levelIndex+1)+': '+lv.subtitle+' — ZBIERAJCIE ISKRY!';showSparkToast('LEVEL '+(state.levelIndex+1)+' ODBLOKOWANY! OLA ZAKOLI — LEGENDA KAMPANII! 👑');
+ render();
+}
 $('exitBtn').onclick=()=>{running=false;keys={};show('home')};$('pauseBtn').onclick=()=>{paused=!paused;$('pauseBtn').textContent=paused?'WZNÓW':'PAUZA';state.paused=paused};$('againBtn').onclick=()=>startGame();$('resultMenu').onclick=()=>{running=false;show('home')};
 function normalizeKey(e){
   if(e.code==='KeyW') return 'w';
@@ -171,9 +188,9 @@ function normalizeKey(e){
 }
 window.addEventListener('keydown',e=>{
   const k=normalizeKey(e);
-  if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright',' '].includes(k)) e.preventDefault();
+  if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright',' ','0','numpad0'].includes(k)) e.preventDefault();
   keys[k]=true;
-  if(e.code==='Space' && !e.repeat) special();
+  if((e.code==='Space'||e.code==='Digit0'||e.code==='Numpad0'||k==='0') && !e.repeat) special();
 });
 window.addEventListener('keyup',e=>{keys[normalizeKey(e)]=false;});
 window.addEventListener('blur',()=>{keys={};});
@@ -191,7 +208,7 @@ document.querySelectorAll('#touchPad [data-dir]').forEach(btn=>{
   btn.addEventListener('pointerleave',up);
 });
 $('specialBtn').onclick=special;
-function special(){if(!running||paused||!state)return;const p=state.players[localPlayer];if(role==='online'&&localPlayer===1){send({type:'input',keys,action:true});return}if(!state.bossOn){$('gameMessage').textContent='Karta prawdy naładowana! Najpierw zbierzcie 8 iskier.';return}state.bossDrama=Math.max(0,state.bossDrama-12);p.score+=80;state.shots.push({x:p.x,y:p.y,life:28});$('gameMessage').textContent='KURTYNA, JAN! TWOJA DRAMA SPADA, A OLA ZAKOLI ZBIERA CHWAŁĘ! 💥';if(state.bossDrama===0)win()}
+function special(){if(!running||paused||!state)return;const p=state.players[localPlayer];if(!state.bossOn){$('gameMessage').textContent='Najpierw zbierzcie 16 iskier, aby otworzyć FINAL ARENA!';return}showArenaToast('BOSS DRAMY DOSTAJE MAGICZNY STRZAŁ! OLA ZAKOLI — ABSOLUTNA KRÓLOWA! 👑');if(role==='online'&&localPlayer===1){send({type:'input',keys,action:true});state.players[1].score+=80;state.shots.push({x:p.x,y:p.y,life:28});return}state.bossDrama=Math.max(0,state.bossDrama-12);p.score+=80;state.shots.push({x:p.x,y:p.y,life:28});$('gameMessage').textContent='MAGICZNY STRZAŁ! DRAMA BOSSA SPADA, OLA ZAKOLI ZBIERA CHWAŁĘ! 💥';if(state.bossDrama===0)advanceLevel()}
 function loop(now){if(!running)return;const dt=Math.min(32,now-last);last=now;if(!paused){if(role==='local'||localPlayer===0)update(dt);else send({type:'input',keys,action:false});if(role==='online'&&localPlayer===0&&conn&&conn.open&&frame%2===0)send({type:'snapshot',state});}render();frame++;requestAnimationFrame(loop)}
 function update(dt){
  const s=state, speed=.22*dt;
@@ -200,7 +217,7 @@ function update(dt){
    const left=!!(k.a||k.arrowleft), right=!!(k.d||k.arrowright);
    if(up)p.y-=speed;if(down)p.y+=speed;if(left)p.x-=speed;if(right)p.x+=speed;
    p.x=Math.max(30,Math.min(930,p.x));p.y=Math.max(55,Math.min(525,p.y));
-   s.sparks.forEach(sp=>{if(!sp.taken&&Math.hypot(p.x-sp.x,p.y-sp.y)<34){sp.taken=true;s.collected++;p.score+=100;const roast=sparkMessages[sparkMessageIndex++%sparkMessages.length];$('gameMessage').textContent=roast+' +100 EXP dla drużyny!';showSparkToast(roast);}});
+   s.sparks.forEach(sp=>{if(!sp.taken&&Math.hypot(p.x-sp.x,p.y-sp.y)<34){sp.taken=true;s.collected++;p.score+=100;s.totalCollected=(s.totalCollected||0)+1;const roast=sparkMessages[sparkMessageIndex++%sparkMessages.length];$('gameMessage').textContent=roast+' +100 EXP dla drużyny!';showSparkToast(roast);}});
  };
  if(role==='local'){
    move(s.players[0],keys);
@@ -208,15 +225,15 @@ function update(dt){
  } else {
    move(s.players[0],keys);
    move(s.players[1],s.inputs?.[1]||{});
- }s.tick++;if(s.collected>=8&&!s.bossOn&&!s.bossDone){s.bossOn=true;$('levelName').textContent='FINAL ARENA';$('gameMessage').textContent='PORTAL OTWARTY! CZAS ZGASIĆ DRAMĘ JANA I DAĆ OLI ZAKOLI LEGENDARNY FINAŁ!'}if(s.bossOn){s.bossY=270+Math.sin(s.tick*.045)*115;s.bossX=760+Math.sin(s.tick*.018)*65;if(s.tick%100===0){s.hazards.push({x:s.bossX,y:s.bossY,vx:-2.2,vy:Math.sin(s.tick)*1.5,life:200})}}s.hazards.forEach(h=>{h.x+=h.vx;h.y+=h.vy;h.life--});s.hazards=s.hazards.filter(h=>h.life>0&&h.x>0);if(role==='local'){s.players.forEach(p=>{s.hazards.forEach(h=>{if(Math.hypot(p.x-h.x,p.y-h.y)<22){p.score=Math.max(0,p.score-10);h.life=0}})})}}
+ }s.tick++;if(s.collected>=campaignLevels[s.levelIndex||0].sparks&&!s.bossOn&&!s.bossDone){s.bossOn=true;$('levelName').textContent=campaignLevels[s.levelIndex||0].name+' • BOSS';$('gameMessage').textContent='PORTAL OTWARTY! CZAS NA POJEDYNEK TEGO LEVELU! OLA ZAKOLI — DO BOJU! 👑'}if(s.bossOn){s.bossY=270+Math.sin(s.tick*.045)*115;s.bossX=760+Math.sin(s.tick*.018)*65;if(s.tick%100===0){s.hazards.push({x:s.bossX,y:s.bossY,vx:-2.2,vy:Math.sin(s.tick)*1.5,life:200})}}s.hazards.forEach(h=>{h.x+=h.vx;h.y+=h.vy;h.life--});s.hazards=s.hazards.filter(h=>h.life>0&&h.x>0);if(role==='local'){s.players.forEach(p=>{s.hazards.forEach(h=>{if(Math.hypot(p.x-h.x,p.y-h.y)<22){p.score=Math.max(0,p.score-10);h.life=0}})})}}
 function render(){if(!state)return;const c=$('world'),ctx=c.getContext('2d'),s=state;ctx.clearRect(0,0,c.width,c.height);let g=ctx.createLinearGradient(0,0,960,560);g.addColorStop(0,'#1d3151');g.addColorStop(1,'#17213b');ctx.fillStyle=g;ctx.fillRect(0,0,960,560);ctx.strokeStyle='#ffffff12';ctx.lineWidth=1;for(let x=0;x<960;x+=48){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,560);ctx.stroke()}for(let y=0;y<560;y+=48){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(960,y);ctx.stroke()}
 ctx.fillStyle='#324a67';ctx.beginPath();ctx.roundRect(35,55,890,450,28);ctx.fill();ctx.strokeStyle='#6f94b5';ctx.lineWidth=3;ctx.stroke();
 s.sparks.forEach(sp=>{if(sp.taken)return;ctx.save();ctx.translate(sp.x,sp.y);ctx.rotate(s.tick*.025);ctx.fillStyle='#ffd166';ctx.shadowColor='#ffd166';ctx.shadowBlur=18;ctx.beginPath();ctx.moveTo(0,-13);ctx.lineTo(5,-4);ctx.lineTo(14,0);ctx.lineTo(5,5);ctx.lineTo(0,14);ctx.lineTo(-5,5);ctx.lineTo(-14,0);ctx.lineTo(-5,-4);ctx.closePath();ctx.fill();ctx.restore()});
 if(s.bossOn&&!s.bossDone){ctx.fillStyle='#ff5e9d';ctx.shadowColor='#ff5e9d';ctx.shadowBlur=28;ctx.beginPath();ctx.arc(s.bossX,s.bossY,48,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.stroke();ctx.fillStyle='#fff';ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.fillText('JAN WRONA — KRÓL DRAMY',s.bossX,s.bossY+70);ctx.drawImage(bossImg,s.bossX-29,s.bossY-29,58,58);s.hazards.forEach(h=>{ctx.fillStyle='#ffcf70';ctx.beginPath();ctx.arc(h.x,h.y,13,0,7);ctx.fill()})}
 s.players.forEach((p,i)=>{const im=charImgs[p.char]||charImgs.mati;ctx.save();ctx.shadowColor=i?'#ff8fc2':'#61e5ff';ctx.shadowBlur=18;ctx.fillStyle=i?'#ff8fc2':'#61e5ff';ctx.beginPath();ctx.arc(p.x,p.y,25,0,7);ctx.fill();ctx.shadowBlur=0;ctx.save();ctx.beginPath();ctx.arc(p.x,p.y,21,0,7);ctx.clip();ctx.drawImage(im,p.x-21,p.y-21,42,42);ctx.restore();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(p.x,p.y,24,0,7);ctx.stroke();ctx.fillStyle='#fff';ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText(p.name,p.x,p.y-34);ctx.restore()});
-s.shots.forEach(sh=>{ctx.fillStyle='#b8f5ff';ctx.shadowColor='#61e5ff';ctx.shadowBlur=16;ctx.beginPath();ctx.arc(sh.x,sh.y,9,0,7);ctx.fill();sh.life--});s.shots=s.shots.filter(x=>x.life>0);
-ctx.fillStyle='#fff';ctx.font='bold 16px system-ui';ctx.textAlign='left';ctx.fillText(s.bossOn?'ARENA KARMY':'DREAM CITY',55,35);$('objective').textContent=s.bossOn?'Obniżcie DRAMĘ bossa kartami prawdy!':'Zbierzcie 8 iskier karmy: '+s.collected+'/8';$('sparkCount').textContent=s.collected+'/8';$('bossMeter').style.width=(s.bossOn?s.bossDrama:100)+'%';$('score').textContent=s.players.reduce((a,p)=>a+p.score,0)}
+s.shots.forEach(sh=>{sh.x+=sh.vx||8;sh.y+=sh.vy||0;ctx.fillStyle='#b8f5ff';ctx.shadowColor='#61e5ff';ctx.shadowBlur=16;ctx.beginPath();ctx.arc(sh.x,sh.y,9,0,7);ctx.fill();sh.life--});s.shots=s.shots.filter(x=>x.life>0);
+ctx.fillStyle='#fff';ctx.font='bold 16px system-ui';ctx.textAlign='left';ctx.fillText(s.bossOn?'ARENA KARMY':'DREAM CITY',55,35);const lv=campaignLevels[s.levelIndex||0];$('objective').textContent=s.bossOn?'LEVEL '+((s.levelIndex||0)+1)+': naciśnijcie 0 lub MAGICZNY STRZAŁ!':'LEVEL '+((s.levelIndex||0)+1)+': zbierzcie iskry '+s.collected+'/'+lv.sparks;$('sparkCount').textContent=s.collected+'/'+lv.sparks;$('bossMeter').style.width=(s.bossOn?Math.max(0,s.bossDrama/lv.hp*100):100)+'%';$('score').textContent=s.players.reduce((a,p)=>a+p.score,0)}
 const charImgs={mati:new Image(),ola:new Image(),mira:new Image()},bossImg=new Image();charImgs.mati.src=portraits.mati;charImgs.ola.src=portraits.ola;charImgs.mira.src=portraits.mira;bossImg.src=portraits.boss;
-function win(){state.bossDone=true;running=false;const score=state.players.reduce((a,p)=>a+p.score,0);$('finalScore').textContent=score;$('finalSparks').textContent=state.collected;$('finalRank').textContent=score>900?'S':score>500?'A':'B';show('results')}
+function win(){state.bossDone=true;running=false;const score=state.players.reduce((a,p)=>a+p.score,0);$('finalScore').textContent=score;$('finalSparks').textContent=state.totalCollected||state.collected;$('finalRank').textContent=score>900?'S':score>500?'A':'B';show('results')}
 </script>
 </body></html>
